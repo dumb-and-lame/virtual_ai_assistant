@@ -24,6 +24,7 @@ FACTS = [
     "Sharks existed before trees."
 ]
 
+# Return a random choice from list.
 def get_random_quote():return random.choice(QUOTES);
     
 def get_random_joke():return random.choice(JOKES);
