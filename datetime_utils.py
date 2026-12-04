@@ -8,4 +8,4 @@ def get_current_date():
 def get_current_time():
     date = time.localtime(time.time())
     # Return the time
-    return f"{date.tm_hour}:{date.tm_min}:{date.tm_sec}"
+    return f"{date.tm_hour}:{date.tm_min}:{date.tm_sec} ({date.tm_zone})"
