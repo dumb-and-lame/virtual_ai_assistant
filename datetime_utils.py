@@ -1,5 +1,8 @@
-def get_current_date():
-    pass
+import time
+
+def get_current_date(): 
+    date = time.ctime(time.time()).split(' ')
+    return f"{date[3]} {date[1]} {date[-1]}"
 
 def get_current_time():
-    pass
+    return time.ctime(time.time()).split(' ')[4]

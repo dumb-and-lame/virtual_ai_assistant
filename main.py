@@ -1,5 +1,8 @@
 from greetings import get_user_name, build_greeting
 from help_menu import print_help
+from calculator import parse_expression, calculate
+from datetime_utils import get_current_date, get_current_time
+from content import get_random_quote, get_random_joke, get_random_fact
 
 print(f"\n{'--'*19}\n  VIRTUAL AI ASSISTANT (MINI ALEXA)\n{'--'*19}\n")
 name_of_user = get_user_name()
@@ -16,12 +19,31 @@ while name_of_user:
             word = word.rstrip().rstrip('.').lstrip()
             prompt[ind] = word
         lp=len(prompt)
-        if prompt[0] == 'exit':
-            if lp == 1:exit(0);
+        if prompt[0] == 'exit' or prompt[0] == 'bye' or prompt[0] == 'quit':
+            if lp == 1:print(f"Bye. See you sometime later {name_of_user}.\n");exit(0);
             else:print("Did you mean 'exit'?")
         elif prompt[0] == 'help':
             if lp == 1:print_help();
             else:print("Did you mean 'help'?")
+        elif prompt[0] == 'calculate':
+            if lp == 4:
+                try:
+                    pexpr = None
+                    pexpr=parse_expression(*prompt[1:])
+                    if pexpr is not None:
+                        try:
+                            value = calculate(*pexpr)
+                            if value:print(f"The answer is {value}.")
+                        except:print("Sorry. Could not calculate.")
+                except:
+                    print("Sorry. Could not parse the expression.")
+            else:print("Sorry. I was unable to calculate.\nTry something like 'calculate 4 / 2'")
+        elif prompt[0] == 'time':print(f"Sure {name_of_user}.");print(f"The current time is {get_current_time()}.")
+        elif prompt[0] == 'date':print(f"Sure {name_of_user}.");print(f"The current date is {get_current_date()}.")
+        elif 'quote' in prompt:print(f"Here is a quote for you {name_of_user}.");print(get_random_quote())
+        elif 'joke' in prompt:print(f"Here is a joke for you {name_of_user}.");print(get_random_joke())
+        elif 'fact' in prompt:print(f"Here is a fact for you {name_of_user}.");print(get_random_fact())
+        else:print("Sorry. I was unable to understand.")
         print()
     except Exception as e:print(e);continue;
 
