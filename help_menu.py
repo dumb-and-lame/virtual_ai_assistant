@@ -6,3 +6,7 @@ def print_help():
     print("3. To get the current time, prompt 'time'")
     print("4. To get the current date, prompt 'date'")
     print("5. To use calculator, prompt 'calculate number1 operator number2")
+    print("6. To get a random fact, prompt 'fact' or 'tell a fact'")
+    print("7. To get a random quote, prompt 'quote' or 'tell a quote'")
+    print("8. To get a random joke, prompt 'joke' or 'tell a joke'")
+    print("9. To play a gussing game, prompt 'game' or 'play a game'")

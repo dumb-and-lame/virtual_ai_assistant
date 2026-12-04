@@ -3,6 +3,7 @@ from help_menu import print_help
 from calculator import parse_expression, calculate
 from datetime_utils import get_current_date, get_current_time
 from content import get_random_quote, get_random_joke, get_random_fact
+from game import play_guessing_game
 
 print(f"\n{'--'*19}\n  VIRTUAL AI ASSISTANT (MINI ALEXA)\n{'--'*19}\n")
 name_of_user = get_user_name()
@@ -43,6 +44,7 @@ while name_of_user:
         elif 'quote' in prompt:print(f"Here is a quote for you {name_of_user}.");print(get_random_quote())
         elif 'joke' in prompt:print(f"Here is a joke for you {name_of_user}.");print(get_random_joke())
         elif 'fact' in prompt:print(f"Here is a fact for you {name_of_user}.");print(get_random_fact())
+        elif 'game' in prompt or 'play' in prompt:play_guessing_game(name_of_user);
         else:print("Sorry. I was unable to understand.")
         print()
     except Exception as e:print(e);continue;
