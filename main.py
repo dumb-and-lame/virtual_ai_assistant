@@ -39,7 +39,7 @@ while name_of_user:
                     if pexpr is not None:
                         try:
                             value = calculate(*pexpr)
-                            if value:print(f"The answer is {value}.")
+                            if value is not None:print(f"The answer is {value}.")
                         except:print("Sorry. Could not calculate.")
                 except:
                     print("Sorry. Could not parse the expression.")
